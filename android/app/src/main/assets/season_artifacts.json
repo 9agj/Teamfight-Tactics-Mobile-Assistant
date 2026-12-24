@@ -1,0 +1,226 @@
+{
+    "DA_Artifact_BlightingJewel": {
+        "role": "carry_ap",
+        "tag": "高频法伤削魔抗回蓝",
+        "replaces": ["DA_VoidStaff", "DA_JeweledGauntlet", "DA_ArchangelsStaff", "DA_SpearOfShojin"],
+        "champions": ["DA_Malzahar19", "DA_Mel19", "DA_Teemo19", "DA_Taliyah19", "DA_19_Ahri", "DA_Syndra19"],
+        "tip": "持续多段法伤英雄最强神器：快速把前排魔抗削至 0 后每次伤害狂回蓝，给玛尔扎哈/提莫/梅尔质变。"
+    },
+    "DA_Artifact_TitanicHydra": {
+        "role": "carry_melee",
+        "tag": "近战血量转溅射物理",
+        "replaces": ["DA_SteraksGage", "DA_TitansResolve", "DA_Bloodthirster", "DA_InfinityEdge"],
+        "champions": ["DA_Mordekaiser19", "DA_Wukong19", "DA_Yone19", "DA_Yasuo19", "DA_LeeSin19", "DA_Briar19"],
+        "tip": "近战战士兼顾高坦度与顺劈清场，配饮血/泰坦或狂徒收益极高，莫德凯撒/永恩/悟空极适配。"
+    },
+    "DA_Artifact_GamblersBlade": {
+        "role": "carry_as",
+        "tag": "攻速打钱经济核",
+        "replaces": ["DA_GuinsoosRageblade", "DA_RedBuff", "DA_NashorsTooth", "DA_GiantSlayer"],
+        "champions": ["DA_Zeri19", "DA_Kayle19", "DA_Aphelios19", "DA_TwistedFate19", "DA_Jinx19", "DA_Draven19"],
+        "tip": "前中期高攻速主C打工印钞神器，卡 30 金以上攻速拉满；后期可保留给高攻速射手/迅击鼓手。"
+    },
+    "DA_Artifact_ZhonyasParadox": {
+        "role": "carry_ap",
+        "tag": "法系保命免控不可选中",
+        "replaces": ["DA_HandOfJustice", "DA_JeweledGauntlet", "DA_RabadonsDeathcap", "DA_NightHarvester"],
+        "champions": ["DA_Gwen19", "DA_Vladimir19", "DA_AkaliKDA19", "DA_Mel19", "DA_Evelynn19", "DA_Swain19"],
+        "tip": "前排法战与刺客防暴毙神装：残血金身清仇恨，格温/弗拉基米尔/阿卡丽/梅尔极其强势。"
+    },
+    "DA_Artifact_GoldCollector": {
+        "role": "carry_ad",
+        "tag": "物理暴击斩杀打钱",
+        "replaces": ["DA_InfinityEdge", "DA_Deathblade", "DA_GiantSlayer", "DA_LastWhisper"],
+        "champions": ["DA_Jhin19", "DA_MissFortune19", "DA_Xayah19", "DA_Draven19", "DA_Vayne19", "DA_Qiyana19"],
+        "tip": "物理高爆发收割印钞机，烬/厄运小姐/霞/奇亚娜早拿到能滚起巨大经济雪球。"
+    },
+    "DA_Artifact_LichBane": {
+        "role": "carry_ap",
+        "tag": "低蓝耗放技能后强化普攻",
+        "replaces": ["DA_JeweledGauntlet", "DA_RabadonsDeathcap", "DA_NashorsTooth", "DA_ArchangelsStaff"],
+        "champions": ["DA_Gwen19", "DA_19_Ahri", "DA_TwistedFate19", "DA_Yuumi19", "DA_Aurora19", "DA_AkaliKDA19"],
+        "tip": "高频施法英雄爆发翻倍，给低蓝条/快攻速法核（阿狸/格温/崔斯特/阿萝拉）收益拉满。"
+    },
+    "DA_Artifact_LightshieldCrest": {
+        "role": "tank",
+        "tag": "双抗转全队护盾主坦神装",
+        "replaces": ["DA_GargoyleStoneplate", "DA_BrambleVest", "DA_DragonsClaw", "DA_Crownguard"],
+        "champions": ["DA_Yorick19", "DA_Garen19", "DA_Leona19", "DA_Rell19", "DA_Thresh19", "DA_KSante19"],
+        "tip": "双抗越高护盾越厚，直接给高双抗主坦（蕾欧娜/约里克/锤石/芮尔/盖伦），配石像鬼板甲绝配。"
+    },
+    "DA_Artifact_WitsEnd": {
+        "role": "carry_as",
+        "tag": "攻速附带魔伤与吸血",
+        "replaces": ["DA_Bloodthirster", "DA_GuinsoosRageblade", "DA_HandOfJustice", "DA_NashorsTooth"],
+        "champions": ["DA_Mordekaiser19", "DA_Kayle19", "DA_Zeri19", "DA_Yone19", "DA_TwistedFate19", "DA_Gwen19"],
+        "tip": "兼顾高攻速、附带魔伤与全能吸血，高攻速近战或混伤主C（莫德凯撒/凯尔/泽丽/永恩）极好用。"
+    },
+    "DA_Artifact_EternalPact": {
+        "role": "carry_ap",
+        "tag": "后排法核绑定主坦联动回蓝套盾",
+        "replaces": ["DA_SpearOfShojin", "DA_BlueBuff", "DA_ArchangelsStaff", "DA_RabadonsDeathcap"],
+        "champions": ["DA_Seraphine19_Indie", "DA_Mel19", "DA_19_Ahri", "DA_Malzahar19", "DA_Teemo19", "DA_Syndra19", "DA_Lulu19"],
+        "tip": "前后排联动法系神器：务必给后排法核/辅助佩戴来绑定己方最高血量主坦（如可酷伯/蒙多），千万别给主坦自己穿；主坦施法狂回蓝、每6秒按法强给主坦套厚盾，主坦阵亡后爆发收割。"
+    },
+    "DA_Artifact_InfinityForce": {
+        "role": "flex",
+        "tag": "全属性面板万金油",
+        "replaces": ["DA_SteraksGage", "DA_HandOfJustice", "DA_TitansResolve", "DA_GiantSlayer"],
+        "champions": ["DA_Mordekaiser19", "DA_Akali_TrueDamage19", "DA_Yone19", "DA_Vi19", "DA_Smeech19", "DA_LeeSin19"],
+        "tip": "全能面板怪，物理/法系/战士都能直接戴，特别适合吃双攻双抗血量的近战核心。"
+    },
+    "DA_Artifact_StatikkShiv": {
+        "role": "carry_as",
+        "tag": "高频电弧群体法伤削魔抗",
+        "replaces": ["DA_VoidStaff", "DA_GuinsoosRageblade", "DA_NashorsTooth", "DA_RedBuff"],
+        "champions": ["DA_TwistedFate19", "DA_Kayle19", "DA_Zeri19", "DA_Bard19", "DA_Jinx19", "DA_Kaisa19"],
+        "tip": "高攻速英雄高频触发电弧清后排，兼顾攻速与群体法伤，给崔斯特/凯尔/泽丽/巴德表现亮眼。"
+    },
+    "DA_Artifact_TheIndomitable": {
+        "role": "tank",
+        "tag": "免控拉人+15%最大生命单顶主坦",
+        "replaces": ["DA_SteadfastHeart", "DA_SpiritVisage", "DA_WarmogsArmor", "DA_GargoyleStoneplate"],
+        "champions": ["DA_Yorick19", "DA_Garen19", "DA_Kobuko19", "DA_Thresh19", "DA_DrMundo19", "DA_Zac19"],
+        "tip": "大幅降移速换取全程免控、+15%最大生命并将目标拉入近战，给单顶主坦（约里克/可酷伯/盖伦/蒙多）极强。"
+    },
+    "DA_Artifact_HellfireHatchet": {
+        "role": "carry_melee",
+        "tag": "高攻速百分比生命物理斩杀",
+        "replaces": ["DA_GiantSlayer", "DA_GuinsoosRageblade", "DA_SteraksGage", "DA_TitansResolve"],
+        "champions": ["DA_Mordekaiser19", "DA_Briar19", "DA_Yone19", "DA_Yasuo19", "DA_Olaf19", "DA_Vi19"],
+        "tip": "血量越低攻速越快且附带最大生命伤害，配饮血/血手给近战战士（莫德凯撒/贝蕾亚/永恩）极猛。"
+    },
+    "DA_Item_Artifact_TalismanOfAscension": {
+        "role": "tank",
+        "tag": "22秒延迟飞升变身大魔王",
+        "replaces": ["DA_WarmogsArmor", "DA_TitansResolve", "DA_SpiritVisage", "DA_SteraksGage"],
+        "champions": ["DA_DrMundo19", "DA_Garen19", "DA_Yorick19", "DA_Vladimir19", "DA_Zac19", "DA_Nunu19"],
+        "tip": "必须给能稳活过 22 秒的超肉前排/法坦（蒙多/盖伦/约里克/弗拉基米尔），飞升后毁天灭地。"
+    },
+    "DA_Artifact_HorizonFocus": {
+        "role": "carry_ap",
+        "tag": "眩晕控制触发雷击百分比真伤",
+        "replaces": ["DA_Morellonomicon", "DA_JeweledGauntlet", "DA_ArchangelsStaff", "DA_ProtectorsVow"],
+        "champions": ["DA_Thresh19", "DA_Alistar19", "DA_Amumu19", "DA_Zac19", "DA_Nautilus19", "DA_Rakan19"],
+        "tip": "只给带稳定群体/高频眩晕控制的弈子（锤石/扎克/阿木木/洛/阿利斯塔），没控制千万别乱给。"
+    },
+    "DA_Artifact_Dawncore": {
+        "role": "carry_ap",
+        "tag": "叠法强与减蓝耗高频施法",
+        "replaces": ["DA_SpearOfShojin", "DA_BlueBuff", "DA_ArchangelsStaff", "DA_RabadonsDeathcap"],
+        "champions": ["DA_Mel19", "DA_Taliyah19", "DA_19_Ahri", "DA_Sona19", "DA_Janna19", "DA_Syndra19"],
+        "tip": "每次施法永久降低最大法力值，越打放技能越快，梅尔/塔莉垭/阿狸/娑娜拿到直接化身机关枪。"
+    },
+    "DA_Artifact_NavoriFlickerblade": {
+        "role": "carry_as",
+        "tag": "普攻无限叠攻速与双攻",
+        "replaces": ["DA_GuinsoosRageblade", "DA_RedBuff", "DA_GiantSlayer", "DA_KrakenSlayer"],
+        "champions": ["DA_Zeri19", "DA_Kayle19", "DA_Aphelios19", "DA_Jinx19", "DA_Vayne19", "DA_Draven19"],
+        "tip": "加强版羊刀，攻速叠加极快且额外加双攻，所有普攻流射手/迅击鼓手（泽丽/凯尔/金克丝/厄斐琉斯）毕业神装。"
+    },
+    "DA_Artifact_MogulsMail": {
+        "role": "tank",
+        "tag": "挨打叠双抗血量满层掉金币",
+        "replaces": ["DA_WarmogsArmor", "DA_GargoyleStoneplate", "DA_SpiritVisage", "DA_SunfireCape"],
+        "champions": ["DA_Leona19", "DA_Yorick19", "DA_KSante19", "DA_Garen19", "DA_Braum19", "DA_Zac19"],
+        "tip": "前中期单顶主坦超级印钞机，每回合稳定产钱+高坦度，特别适合运营速8/速9阵容。"
+    },
+    "DA_Artifact_Mittens": {
+        "role": "carry_melee",
+        "tag": "高攻速免冰冷减伤与移速",
+        "replaces": ["DA_Quicksilver", "DA_GuinsoosRageblade", "DA_TitansResolve", "DA_Bloodthirster"],
+        "champions": ["DA_Mordekaiser19", "DA_Yone19", "DA_Yasuo19", "DA_Zeri19", "DA_Briar19", "DA_Viego19"],
+        "tip": "自带超高攻速与 20% 减伤+免攻速削减，近战主C（莫德凯撒/永恩/亚索）戴上丝滑输出。"
+    },
+    "DA_Artifact_Fishbones": {
+        "role": "carry_ad",
+        "tag": "射程翻倍随机锁定切后排",
+        "replaces": ["DA_GiantSlayer", "DA_Deathblade", "DA_RedBuff", "DA_GuinsoosRageblade"],
+        "champions": ["DA_Jhin19", "DA_Draven19", "DA_Vayne19", "DA_Aphelios19", "DA_Xayah19", "DA_MissFortune19"],
+        "tip": "直接越过前排抽奖秒杀敌方后排主C，高单发物理主C（德莱文/烬/霞/薇恩）拿了极具翻盘上限。"
+    },
+    "DA_Artifact_Hullcrusher": {
+        "role": "tank",
+        "tag": "孤立单顶巨额双抗与生命",
+        "replaces": ["DA_GargoyleStoneplate", "DA_WarmogsArmor", "DA_BrambleVest", "DA_DragonsClaw"],
+        "champions": ["DA_Yorick19", "DA_Garen19", "DA_Thresh19", "DA_Leona19", "DA_Vladimir19", "DA_KSante19"],
+        "tip": "注意站位：周围 1 格不能站友军！适合单顶前排主坦或单排副坦，切记别把其他前排贴着放。"
+    },
+    "DA_Artifact_AegisOfDawn": {
+        "role": "tank",
+        "tag": "高频偷护甲按护甲回血主坦",
+        "replaces": ["DA_BrambleVest", "DA_GargoyleStoneplate", "DA_ProtectorsVow", "DA_SunfireCape"],
+        "champions": ["DA_Leona19", "DA_Yorick19", "DA_Garen19", "DA_Kobuko19", "DA_Thresh19", "DA_Braum19"],
+        "tip": "每2.5秒偷取1格内敌人护甲并按自身护甲回血，与黄昏圣盾同穿频率翻倍；直接给主坦替代反甲/板甲。"
+    },
+    "DA_Artifact_CappaJuice": {
+        "role": "flex",
+        "tag": "参与击杀叠帽子永久加双攻",
+        "replaces": ["DA_RabadonsDeathcap", "DA_Deathblade", "DA_GiantSlayer", "DA_JeweledGauntlet"],
+        "champions": ["DA_Mel19", "DA_19_Ahri", "DA_Jinx19", "DA_Mordekaiser19", "DA_Gwen19", "DA_Draven19"],
+        "tip": "每次参与击杀戴一顶帽子永久 +1% 物攻与 +1% 法强（阵亡掉 20%），物理/法系主C通用，越早拿滚雪球越猛。"
+    },
+    "DA_Artifact_SeekersArmguard": {
+        "role": "carry_ap",
+        "tag": "击杀叠加双抗法强法战装",
+        "replaces": ["DA_TitansResolve", "DA_ArchangelsStaff", "DA_Crownguard", "DA_RabadonsDeathcap"],
+        "champions": ["DA_Gwen19", "DA_Vladimir19", "DA_Swain19", "DA_AkaliKDA19", "DA_Evelynn19", "DA_Rell19"],
+        "tip": "前排法系战士核心神器：收割越猛越肉，格温/弗拉基米尔/斯维因/阿卡丽必抢。"
+    },
+    "DA_Artifact_DeathsDefiance": {
+        "role": "carry_melee",
+        "tag": "一半伤害转流血防被秒+吸血",
+        "replaces": ["DA_Bloodthirster", "DA_SteraksGage", "DA_HandOfJustice", "DA_EdgeOfNight"],
+        "champions": ["DA_Mordekaiser19", "DA_Yone19", "DA_Yasuo19", "DA_LeeSin19", "DA_Qiyana19", "DA_Briar19"],
+        "tip": "近战主C防瞬间蒸发神装，相当于强化版饮血+免秒，莫德凯撒/永恩/奇亚娜/亚索极适配。"
+    },
+    "DA_Artifact_Manazane": {
+        "role": "carry_ap",
+        "tag": "首次施法后狂回120蓝连放技能",
+        "replaces": ["DA_SpearOfShojin", "DA_BlueBuff", "DA_NashorsTooth", "DA_ArchangelsStaff"],
+        "champions": ["DA_Mel19", "DA_Taliyah19", "DA_MissFortune19", "DA_Janna19", "DA_Sona19", "DA_Alune19"],
+        "tip": "高蓝耗大招流主C核爆神器：开局连甩两三个大招直接清屏，梅尔/塔莉垭/厄运小姐/娑娜质变。"
+    },
+    "DA_Artifact_VoidGauntlet": {
+        "role": "tank",
+        "tag": "前排储存最大生命阵亡大范围自爆",
+        "replaces": ["DA_WarmogsArmor", "DA_SpiritVisage", "DA_SteadfastHeart", "DA_SunfireCape"],
+        "champions": ["DA_Kobuko19", "DA_DrMundo19", "DA_Zac19", "DA_Garen19", "DA_Yorick19", "DA_Braum19"],
+        "tip": "高血量前排坦克神器：开局与每秒持续储存最大生命值，阵亡时对4格内敌人平分等额法伤；务必给高血主坦（可酷伯/蒙多/扎克/盖伦），配狂徒/振奋收益爆炸。"
+    },
+    "DA_Artifact_SilvermereDawn": {
+        "role": "carry_melee",
+        "tag": "巨额攻击双抗免控+普攻眩晕",
+        "replaces": ["DA_SteraksGage", "DA_Deathblade", "DA_Quicksilver", "DA_TitansResolve"],
+        "champions": ["DA_Wukong19", "DA_LeeSin19", "DA_Mordekaiser19", "DA_Vi19", "DA_Graves19", "DA_Qiyana19"],
+        "tip": "注意会锁定 0.5 攻速！千万别给吃攻速的射手，只给高技能倍率/近战一击必杀战士（悟空/李青/奇亚娜/蔚）。"
+    },
+    "DA_Artifact_AegisOfDusk": {
+        "role": "tank",
+        "tag": "高频偷魔抗按魔抗打法伤主坦",
+        "replaces": ["DA_DragonsClaw", "DA_Evenshroud", "DA_IonicSpark", "DA_GargoyleStoneplate"],
+        "champions": ["DA_Yorick19", "DA_Leona19", "DA_Kobuko19", "DA_Thresh19", "DA_Zac19", "DA_Garen19"],
+        "tip": "每2.5秒偷取1格内敌人魔抗并按自身魔抗造成法伤，与黎明圣盾同穿频率翻倍；多法系局给主坦替代龙牙/离子火花。"
+    },
+    "DA_Artifact_LudensTempest": {
+        "role": "carry_ap",
+        "tag": "溢伤溅射清场爆发",
+        "replaces": ["DA_RabadonsDeathcap", "DA_JeweledGauntlet", "DA_GiantSlayer", "DA_Morellonomicon"],
+        "champions": ["DA_19_Ahri", "DA_Jhin19", "DA_Aurora19", "DA_Taliyah19", "DA_Mel19", "DA_Syndra19"],
+        "tip": "单点高溢伤核爆神器：溢出伤害全额溅射周围，给阿狸/烬/阿萝拉等高单发爆发主C能一枪炸死一片。"
+    },
+    "DA_Artifact_RapidFireCannon": {
+        "role": "carry_melee",
+        "tag": "加攻击距离+击杀继续增射程",
+        "replaces": ["DA_GuinsoosRageblade", "DA_RedBuff", "DA_Quicksilver", "DA_GiantSlayer"],
+        "champions": ["DA_Mordekaiser19", "DA_Yone19", "DA_Yasuo19", "DA_Qiyana19", "DA_Viego19", "DA_Briar19"],
+        "tip": "近战战士变远程无伤输出神器：让莫德凯撒/永恩/亚索/奇亚娜站在二排安全输出，避免暴毙。"
+    },
+    "DA_Artifact_ForbiddenIdol": {
+        "role": "tank",
+        "tag": "护盾值50%永久转为最大生命",
+        "replaces": ["DA_WarmogsArmor", "DA_SpiritVisage", "DA_GargoyleStoneplate", "DA_Crownguard"],
+        "champions": ["DA_Garen19", "DA_Rell19", "DA_Thresh19", "DA_Amumu19", "DA_Rakan19", "DA_Yorick19"],
+        "tip": "仅推荐给自带高频高额护盾的坦克（盖伦/芮尔/洛）或配护卫/护盾海克斯，普通坦戴收益一般。"
+    }
+}

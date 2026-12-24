@@ -1,179 +1,215 @@
 package com.nekodake.tft
 
 import android.os.Bundle
+import android.provider.Settings
+import android.content.Intent
+import android.net.Uri
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
-import androidx.compose.foundation.background
-import androidx.compose.foundation.border
+import androidx.activity.viewModels
 import androidx.compose.foundation.layout.Arrangement
-import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
-import androidx.compose.foundation.layout.Spacer
-import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.layout.size
-import androidx.compose.foundation.layout.width
-import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.Add
-import androidx.compose.material.icons.filled.AutoAwesome
-import androidx.compose.material.icons.filled.Search
-import androidx.compose.material.icons.filled.Tune
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.verticalScroll
+import androidx.compose.foundation.lazy.LazyColumn
+import androidx.compose.foundation.lazy.items
 import androidx.compose.material3.Button
-import androidx.compose.material3.ButtonDefaults
-import androidx.compose.material3.Card
-import androidx.compose.material3.CardDefaults
-import androidx.compose.material3.Icon
-import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.OutlinedTextField
+import androidx.compose.material3.NavigationBar
+import androidx.compose.material3.NavigationBarItem
+import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Surface
+import androidx.compose.material3.Switch
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.getValue
-import androidx.compose.runtime.mutableStateListOf
-import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.DisposableEffect
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.rememberCoroutineScope
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
-import androidx.compose.ui.platform.LocalContext
-import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.text.font.FontWeight
-import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.unit.sp
+import androidx.lifecycle.Lifecycle
+import androidx.lifecycle.LifecycleEventObserver
+import androidx.lifecycle.compose.LocalLifecycleOwner
+import com.nekodake.tft.board.BoardEditor
+import com.nekodake.tft.capture.CaptureController
+import com.nekodake.tft.capture.rememberCaptureLauncher
+import com.nekodake.tft.overlay.AssistantWindow
+import com.nekodake.tft.overlay.OverlayPage
+import com.nekodake.tft.data.CatalogRepository
+import com.nekodake.tft.data.CatalogUpdates
+import com.nekodake.tft.vision.CalibrationPanel
+import com.nekodake.tft.data.Catalog
+import com.nekodake.tft.library.LibraryScreen
+import com.nekodake.tft.season.SeasonScreen
+import kotlinx.coroutines.launch
 
 private val Navy = Color(0xFF0B111A)
-private val Panel = Color(0xFF131C29)
-private val Panel2 = Color(0xFF1B2838)
 private val Gold = Color(0xFFE7B75A)
 private val Muted = Color(0xFF9EACBD)
-private val Green = Color(0xFF72D6A0)
 
 class MainActivity : ComponentActivity() {
+    private val viewModel by viewModels<MatchViewModel>()
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
-        setContent { TftTheme { TftWorkbench() } }
+        setContent { TftTheme { TftWorkbench(viewModel) } }
     }
+    override fun onStart() { super.onStart(); com.nekodake.tft.capture.CaptureController.setAppVisible(true) }
+    override fun onStop() { com.nekodake.tft.capture.CaptureController.setAppVisible(false); super.onStop() }
 }
 
 @Composable
 private fun TftTheme(content: @Composable () -> Unit) {
     MaterialTheme(colorScheme = androidx.compose.material3.darkColorScheme(
-        background = Navy, surface = Panel, primary = Gold, onPrimary = Navy,
-        onBackground = Color(0xFFEAF0F6), onSurface = Color(0xFFEAF0F6)
-    ), content = content)
+        background = Navy, surface = Color(0xFF131C29), primary = Gold, onPrimary = Navy,
+        onBackground = Color(0xFFEAF0F6), onSurface = Color(0xFFEAF0F6)), content = content)
+}
+
+enum class AppPage(val label: String) { MATCH("对局"), LIBRARY("阵容"), SEASON("S19 机制"), RECAP("复盘"), SETTINGS("设置") }
+
+@Composable
+private fun TftWorkbench(viewModel: MatchViewModel) {
+    val state by viewModel.state.collectAsState()
+    val application = LocalContext.current.applicationContext as TftApplication
+    val catalog by application.catalog.collectAsState()
+    var page by rememberSaveable { mutableStateOf(AppPage.MATCH) }
+    Scaffold(containerColor = Navy, bottomBar = {
+        NavigationBar(containerColor = Color(0xFF131C29)) {
+            AppPage.entries.forEach { destination -> NavigationBarItem(page == destination, { page = destination },
+                icon = { Text(destination.label.take(1)) }, label = { Text(destination.label) }) }
+        }
+    }) { padding ->
+        Surface(Modifier.fillMaxSize().padding(padding), color = Navy) {
+            when (page) {
+                AppPage.MATCH -> MatchPage(state, viewModel, catalog)
+                AppPage.LIBRARY -> if (catalog == null) LoadingPage("离线目录不可用，可在设置重试") else LibraryScreen(catalog!!, state, viewModel.store, Modifier.fillMaxSize())
+                AppPage.SEASON -> if (catalog == null) LoadingPage("赛季目录不可用") else SeasonScreen(catalog!!, state.boardIds, state.level, state.emblems, state.highlightedGroups,
+                    viewModel.store::setHighlightedGroups, Modifier.fillMaxSize(), state.lockedTeamId, state.ownedItems, state.ownedParts,
+                    state.board.map { it?.unitId.orEmpty() }, state.augments)
+                AppPage.RECAP -> RecapPage(state)
+                AppPage.SETTINGS -> SettingsPage(state, viewModel)
+            }
+        }
+    }
 }
 
 @Composable
-private fun TftWorkbench() {
-    var query by remember { mutableStateOf("") }
-    var activeTab by remember { mutableStateOf("搭配") }
-    var decision by remember { mutableStateOf(DecisionState()) }
-    val board = remember { mutableStateListOf("迭嘉", "慎", "阿狸", "瑟提", "艾希", "永恩") }
-    val suggestions = listOf("先做前排：石像鬼石板甲", "保留大棒，优先合珠光护手", "4-2 升 8 级寻找主 C")
+private fun MatchPage(state: MatchSnapshot, viewModel: MatchViewModel, catalog: Catalog?) {
     val context = LocalContext.current
-    val dataLoaded = remember {
-        runCatching { context.assets.open("s19_mechanics.json").bufferedReader().use { it.readText().contains("collab_groups") } }.getOrDefault(false)
-    }
-    Surface(Modifier.fillMaxSize(), color = Navy) {
-        Column(Modifier.fillMaxSize().padding(horizontal = 12.dp, vertical = 8.dp)) {
-            Row(verticalAlignment = Alignment.CenterVertically, modifier = Modifier.height(42.dp)) {
-                Column(Modifier.weight(1f)) {
-                    Text("TFT DECISION ENGINE", color = Gold, fontSize = 11.sp, fontWeight = FontWeight.Bold)
-                    Text("S19  ·  棋盘决策工作台", fontSize = 18.sp, fontWeight = FontWeight.Bold)
-                }
-                Text("阶段 4-2", color = Muted, fontSize = 13.sp)
-                Spacer(Modifier.width(12.dp))
-                Text("生命值 78", color = Green, fontWeight = FontWeight.Bold)
-                IconButton(onClick = { activeTab = "设置" }) { Icon(Icons.Default.Tune, "设置", tint = Muted) }
+    var panel by rememberSaveable { mutableStateOf("board") }
+    Column(Modifier.fillMaxSize().padding(10.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+        Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween) {
+            Column { Text("TFT DECISION ENGINE", color = Gold, fontWeight = FontWeight.Bold); Text("${state.phase} · 等级 ${state.level} · ${state.gold} 金币", color = Muted) }
+            Text(if (state.captureActive) "识别中" else "手动模式", color = Muted)
+        }
+        Row(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+            TextButton(onClick = { panel = "board" }) { Text("棋盘") }
+            TextButton(onClick = { panel = "advice" }) { Text("建议") }
+            TextButton(onClick = { panel = "correct" }) { Text("纠偏") }
+        }
+        androidx.compose.foundation.layout.Box(Modifier.fillMaxWidth().weight(1f)) {
+            when (panel) {
+                "board" -> if (catalog != null) BoardEditor(catalog, state.board, viewModel.store::setBoard, Modifier.fillMaxSize())
+                    else Text("棋盘编辑需要离线目录", color = Muted)
+                "advice" -> OverlayContent(OverlayPage.MATCH)
+                else -> OverlayContent(OverlayPage.CORRECT)
             }
-            Row(Modifier.weight(1f), horizontalArrangement = Arrangement.spacedBy(10.dp)) {
-                TraitPanel(Modifier.width(148.dp).fillMaxHeight())
-                Column(Modifier.weight(1f).fillMaxHeight()) {
-                    OutlinedTextField(value = query, onValueChange = { query = it }, modifier = Modifier.fillMaxWidth().height(52.dp), singleLine = true,
-                        placeholder = { Text("搜索英雄、装备或海克斯", color = Muted) }, leadingIcon = { Icon(Icons.Default.Search, null, tint = Gold) })
-                    Spacer(Modifier.height(8.dp))
-                    BoardPanel(board, activeTab, Modifier.weight(1f)) { board.add("新单位") }
-                    Spacer(Modifier.height(8.dp))
-                    BottomControls(state = decision, onLevelUp = { decision = decision.levelUp() }, onToggleLock = { decision = decision.toggleLock() })
-                }
-                ShopPanel(
-                    modifier = Modifier.width(176.dp).fillMaxHeight(),
-                    state = decision,
-                    onRefresh = { decision = decision.refresh(listOf("敖兴", "妮蔻", "李青", "索拉卡", "霞")) },
-                )
-            }
-            Text(if (dataLoaded) "离线数据已加载 · Season 19 · 40 个协作羁绊  |  Android 端使用手动输入，桌面截屏/热键/悬浮能力未迁移" else "离线数据不可用 · Android 端使用手动输入", color = Muted, fontSize = 10.sp, modifier = Modifier.padding(top = 6.dp))
+        }
+        Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+            Button(onClick = viewModel::newMatch) { Text("新对局") }
+            TextButton(onClick = { CaptureController.stop(context) }, enabled = state.captureActive) { Text("关闭识别，保留手动状态") }
         }
     }
 }
 
-@Composable
-private fun TraitPanel(modifier: Modifier) {
-    Card(modifier, colors = CardDefaults.cardColors(Panel), shape = RoundedCornerShape(10.dp)) {
-        Column(Modifier.padding(10.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
-            Text("羁绊", color = Gold, fontWeight = FontWeight.Bold)
-            listOf("龙神  4", "玉龙  3", "护卫  2", "法师  2", "迅捷射手  2").forEach {
-                Row(Modifier.fillMaxWidth().background(Panel2, RoundedCornerShape(6.dp)).padding(7.dp)) {
-                    Text(it, fontSize = 12.sp); Spacer(Modifier.weight(1f)); Text("●", color = Green, fontSize = 10.sp)
+@Composable private fun LoadingPage(message: String) { Text(message, Modifier.padding(16.dp), color = Muted) }
+
+@Composable private fun RecapPage(state: MatchSnapshot) {
+    LazyColumn(Modifier.fillMaxSize().padding(14.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+        item { Text("对局复盘", color = Gold, fontWeight = FontWeight.Bold) }
+        item { Text("当前阶段：${state.phase} · 等级 ${state.level} · 金币 ${state.gold}", color = Muted) }
+        item { Text(state.lockedTeamId?.let { "锁定阵容：$it" } ?: "未锁定阵容", color = Muted) }
+        items(state.events) { event ->
+            Column {
+                Text("${event.observedAt} · 阶段 ${event.stage} · 等级 ${event.level ?: "-"} · 金币 ${event.gold ?: "-"}")
+                if (event.topComp != null) Text("锁定：${event.topComp}", color = Muted)
+                if (event.choices.isNotEmpty()) Text("强化候选：${event.choices.joinToString("、")}", color = Muted)
+            }
+        }
+        items(state.history) { history ->
+            Text("历史对局 · ${history.size} 条记录", color = Muted)
+            history.forEach { event -> Text("${event.stage} · 等级 ${event.level ?: "-"} · ${event.observedAt}", color = Muted) }
+        }
+        if (state.events.isEmpty() && state.history.isEmpty()) item { Text("暂无复盘事件", color = Muted) }
+    }
+}
+
+@Composable private fun SettingsPage(state: MatchSnapshot, viewModel: MatchViewModel) {
+    val context = LocalContext.current
+    val startCapture = rememberCaptureLauncher()
+    val scope = rememberCoroutineScope()
+    val updates = remember { context.getSharedPreferences("updates", 0) }
+    val overlayActive by AssistantWindow.active.collectAsState()
+    val lifecycleOwner = LocalLifecycleOwner.current
+    var resumed by remember { mutableStateOf(false) }
+    DisposableEffect(lifecycleOwner) {
+        val observer = LifecycleEventObserver { _, event -> if (event == Lifecycle.Event.ON_RESUME) resumed = !resumed }
+        lifecycleOwner.lifecycle.addObserver(observer)
+        onDispose { lifecycleOwner.lifecycle.removeObserver(observer) }
+    }
+    var daily by remember { mutableStateOf(updates.getBoolean("daily", true)) }
+    var updateMessage by rememberSaveable { mutableStateOf("") }
+    Column(Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(14.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
+        Text("设置与诊断", color = Gold, fontWeight = FontWeight.Bold)
+        Text(if (state.captureActive) "屏幕识别：已启用" else "屏幕识别：未启用，手动功能可用", color = Muted)
+        Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+            Button(onClick = startCapture, enabled = !state.captureActive) { Text("授权并开始识别") }
+            Button(onClick = { CaptureController.stop(context) }, enabled = state.captureActive) { Text("停止识别") }
+        }
+        Text(CaptureController.status.collectAsState().value.message, color = Muted)
+        val overlayAllowed = remember(resumed) { Settings.canDrawOverlays(context) }
+        Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween) {
+            Text(if (overlayActive) "悬浮窗运行中" else if (overlayAllowed) "悬浮权限已允许" else "悬浮权限未允许", color = Muted)
+            Button(onClick = {
+                when {
+                    overlayActive -> AssistantWindow.stop(context)
+                    overlayAllowed -> AssistantWindow.start(context)
+                    else -> context.startActivity(Intent(Settings.ACTION_MANAGE_OVERLAY_PERMISSION, Uri.parse("package:${context.packageName}")))
                 }
-            }
+            }) { Text(if (overlayActive) "关闭悬浮窗" else if (overlayAllowed) "启动悬浮窗" else "授予悬浮权限") }
         }
-    }
-}
-
-@Composable
-private fun BoardPanel(board: List<String>, tab: String, modifier: Modifier, add: () -> Unit) {
-    Card(modifier.fillMaxWidth(), colors = CardDefaults.cardColors(Panel), shape = RoundedCornerShape(10.dp)) {
-        Column(Modifier.padding(10.dp)) {
-            Row(verticalAlignment = Alignment.CenterVertically) {
-                Text("棋盘 · $tab", fontWeight = FontWeight.Bold, modifier = Modifier.weight(1f))
-                TextButton(onClick = add) { Icon(Icons.Default.Add, null, Modifier.size(15.dp)); Text("添加", fontSize = 12.sp) }
-            }
-            Column(Modifier.fillMaxWidth().weight(1f), verticalArrangement = Arrangement.SpaceEvenly) {
-                repeat(4) { row ->
-                    Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(7.dp, Alignment.CenterHorizontally)) {
-                        repeat(7) { col ->
-                            val index = row * 7 + col
-                            val unit = board.getOrNull(index)
-                            Box(Modifier.size(42.dp).border(1.dp, if (unit != null) Gold else Color(0xFF334458), RoundedCornerShape(6.dp)).background(if (unit != null) Color(0xFF2A3D4D) else Panel2, RoundedCornerShape(6.dp)), contentAlignment = Alignment.Center) {
-                                if (unit != null) Text(unit, fontSize = 10.sp, maxLines = 1, overflow = TextOverflow.Ellipsis)
-                            }
-                        }
-                    }
-                }
-            }
+        Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween) {
+            Text("每日更新离线目录", color = Muted)
+            Switch(checked = daily, onCheckedChange = { enabled: Boolean ->
+                daily = enabled
+                updates.edit().putBoolean("daily", enabled).apply()
+                CatalogUpdates.schedule(context, enabled)
+            })
         }
-    }
-}
-
-@Composable
-private fun ShopPanel(modifier: Modifier, state: DecisionState, onRefresh: () -> Unit) {
-    Card(modifier, colors = CardDefaults.cardColors(Panel), shape = RoundedCornerShape(10.dp)) {
-        Column(Modifier.padding(10.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
-            Row(verticalAlignment = Alignment.CenterVertically) { Text("商店", color = Gold, fontWeight = FontWeight.Bold, modifier = Modifier.weight(1f)); Text("${state.gold} 金币", color = Green, fontSize = 12.sp) }
-            state.shop.forEach { unit ->
-                Box(Modifier.fillMaxWidth().height(44.dp).background(Panel2, RoundedCornerShape(6.dp)).padding(8.dp), contentAlignment = Alignment.CenterStart) { Text(unit, fontWeight = FontWeight.SemiBold) }
+        Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween) {
+            Text("商店高亮提醒", color = Muted)
+            Switch(checked = state.reminders, onCheckedChange = { enabled -> viewModel.update { it.copy(reminders = enabled) } })
+        }
+        TextButton(onClick = {
+            scope.launch {
+                updateMessage = (context.applicationContext as TftApplication).refreshCatalog().fold({ "目录已更新 ${it.patch}" }, { "更新失败：${it.message}" })
             }
-            Button(onClick = onRefresh, enabled = !state.locked && state.gold >= 2, modifier = Modifier.fillMaxWidth(), colors = ButtonDefaults.buttonColors(Gold, Navy)) { Text(if (state.locked) "已锁定" else "刷新  2") }
-        }
-    }
-}
-
-@Composable
-private fun BottomControls(state: DecisionState, onLevelUp: () -> Unit, onToggleLock: () -> Unit) {
-    Card(Modifier.fillMaxWidth().height(54.dp), colors = CardDefaults.cardColors(Panel), shape = RoundedCornerShape(10.dp)) {
-        Row(Modifier.padding(horizontal = 12.dp), verticalAlignment = Alignment.CenterVertically) {
-            Text("等级 ${state.level}", fontWeight = FontWeight.Bold); Spacer(Modifier.width(12.dp)); Text("经验 ${state.experience} / 60", color = Muted, fontSize = 12.sp); Spacer(Modifier.weight(1f))
-            TextButton(onClick = onLevelUp, enabled = state.gold >= 4 && state.level < 10) { Text("升级  4") }
-            TextButton(onClick = onToggleLock) { Text(if (state.locked) "解锁" else "锁定") }
-        }
+        }) { Text("立即更新离线目录") }
+        if (updateMessage.isNotBlank()) Text(updateMessage, color = Muted)
+        CalibrationPanel(Modifier.fillMaxWidth())
+        Button(onClick = viewModel::newMatch) { Text("清除当前对局") }
     }
 }
